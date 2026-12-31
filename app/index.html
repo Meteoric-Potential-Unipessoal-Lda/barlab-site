@@ -486,6 +486,8 @@ img.drink-photo{object-fit:cover;display:block}
 .detail-top>*,.ingredient>*{min-width:0}.detail-body .tag,.detail-body h2,.ingredient strong,.garnish,.steps li{overflow-wrap:anywhere}.detail-body .tag{white-space:normal}
 
 .pantry-scope{margin:0 0 14px}.pantry-scope button{min-height:44px;display:flex;align-items:center;justify-content:center;gap:6px;min-width:0}.pantry-scope button span{font-size:13px;font-weight:650}#pantry-swap{margin:-4px 0 14px;font-size:14px;line-height:1.45}
+#adult-forget{width:100%;min-height:48px;margin:0 0 14px}
+.home-greeting+.pantry-scope{margin-top:-4px}
 
 </style>
 </head>
@@ -494,7 +496,7 @@ img.drink-photo{object-fit:cover;display:block}
 <main class="wrap"><p id="locale-notice" class="notice hidden"></p>
 <section id="home">
 <div class="home-greeting"><div><p class="eyebrow">Твоя школа миксологии</p><h1 id="home-title">Что приготовим сегодня?</h1><p class="home-sub">350 безалкогольных рецептов · твой личный бар</p></div><div class="zero-pill">0.0% <span>режим обучения</span></div></div>
-<div class="home-smart"><button id="home-ready-link" data-home-smart="pantry"><span class="smart-icon">✓</span><span><b>Могу приготовить</b><small id="home-ready">Добавь продукты</small></span><span class="smart-end">›</span></button><button id="home-almost"><span class="smart-icon alt">＋</span><span><b>Почти готово</b><small id="home-near-count">Отметь продукты</small></span><span class="smart-end">›</span></button></div><div class="home-layout"><div class="home-feature" id="home-feature"></div><div class="home-side"><article class="progress-card"><div class="progress-head"><span class="label-text">МОЙ ПРОГРЕСС</span><span class="level-pill" id="level-label">Новичок</span></div><strong id="progress-value">0/9</strong><span>освоенных техник</span><div class="progress-track"><div id="progress-fill"></div></div><button class="text-btn" data-page="learn">Продолжить обучение</button><div class="progress-mini" id="practice-total">0 приготовленных напитков</div></article><button class="quick-pantry" data-page="pantry"><span class="quick-icon">✳</span><span><b>Мой бар</b><small id="pantry-home-count">Добавь ингредиенты и найди рецепты</small></span><span class="quick-end">＋</span></button></div></div>
+<div class="switch pantry-scope" aria-label="Версия рецепта"><button data-pantry-scope="zero" class="active" aria-pressed="true">0.0% <span>Без алкоголя</span></button><button data-pantry-scope="adult" class="adult" aria-pressed="false">18+ <span>Коктейли</span></button></div><div class="home-smart"><button id="home-ready-link" data-home-smart="pantry"><span class="smart-icon">✓</span><span><b>Могу приготовить</b><small id="home-ready">Добавь продукты</small></span><span class="smart-end">›</span></button><button id="home-almost"><span class="smart-icon alt">＋</span><span><b>Почти готово</b><small id="home-near-count">Отметь продукты</small></span><span class="smart-end">›</span></button></div><div class="home-layout"><div class="home-feature" id="home-feature"></div><div class="home-side"><article class="progress-card"><div class="progress-head"><span class="label-text">МОЙ ПРОГРЕСС</span><span class="level-pill" id="level-label">Новичок</span></div><strong id="progress-value">0/9</strong><span>освоенных техник</span><div class="progress-track"><div id="progress-fill"></div></div><button class="text-btn" data-page="learn">Продолжить обучение</button><div class="progress-mini" id="practice-total">0 приготовленных напитков</div></article><button class="quick-pantry" data-page="pantry"><span class="quick-icon">✳</span><span><b>Мой бар</b><small id="pantry-home-count">Добавь ингредиенты и найди рецепты</small></span><span class="quick-end">＋</span></button></div></div>
 <div id="recent-section" class="hidden"><div class="section-head home-section"><h2>Недавно смотрел</h2></div><div class="recent-strip" id="recent-grid"></div></div><div class="studio-quick"><button data-page="shopping"><span class="studio-symbol">☷</span><span><b>Покупки</b><small id="home-plan-count">Список продуктов</small></span><span aria-hidden="true">›</span></button><button data-page="academy"><span class="studio-symbol">◎</span><span><b>Академия</b><small>Экзамены и достижения</small></span><span aria-hidden="true">›</span></button><button data-page="custom"><span class="studio-symbol">✎</span><span><b>Мои рецепты</b><small id="home-custom-count">Создай свой коктейль</small></span><span aria-hidden="true">›</span></button></div><div class="section-head home-section"><h2>Выбери вкус</h2><button class="text-btn" data-page="catalog">Все рецепты</button></div><div class="home-categories" id="home-categories"></div>
 <div class="section-head home-section"><h2>Проверенные хиты</h2><button class="text-btn" data-page="catalog">В каталог</button></div><div class="grid home-grid" id="home-hits"></div>
 <div class="section-head home-section"><h2>Новые в лаборатории</h2><button class="text-btn" data-new="true">Все новые</button></div><div class="grid home-grid" id="home-new"></div>
@@ -539,7 +541,7 @@ img.drink-photo{object-fit:cover;display:block}
 </section>
 
 <div class="profile-menu"><button data-pro-cost="profile"><span class="profile-icon">€</span><span><b>Калькулятор себестоимости</b><small>Цена за упаковку и порцию</small></span><span aria-hidden="true">›</span></button><button data-page="favorites"><span class="profile-icon">♡</span><span><b>Избранное и история</b><small>Сохранённые и приготовленные</small></span><span aria-hidden="true">›</span></button><button data-page="custom"><span class="profile-icon">✎</span><span><b>Мои рецепты</b><small>Авторские напитки 0.0%</small></span><span aria-hidden="true">›</span></button><button data-page="academy"><span class="profile-icon">◎</span><span><b>Мои достижения</b><small>Экзамены и навыки</small></span><span aria-hidden="true">›</span></button></div>
-<div class="settings-card"><h2>Настройки</h2><label for="language-select">Язык</label><select class="pro-select" id="language-select"><option value="ru">Русский</option><option value="en">English</option><option value="uk">Українська</option><option value="es">Español</option><option value="pt">Português</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="it">Italiano</option><option value="tr">Türkçe</option><option value="pl">Polski</option><option value="be">Беларуская</option><option value="kk">Қазақша</option><option value="uz">Oʻzbekcha</option><option value="hy">Հայերեն</option><option value="az">Azərbaycanca</option><option value="ka">ქართული</option><option value="ky">Кыргызча</option><option value="ro">Română</option><option value="zh">简体中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="hi">हिन्दी</option><option value="id">Bahasa Indonesia</option><option value="vi">Tiếng Việt</option><option value="th">ไทย</option><option value="nl">Nederlands</option><option value="cs">Čeština</option><option value="el">Ελληνικά</option><option value="hu">Magyar</option><option value="sv">Svenska</option></select><label for="profile-name">Имя (необязательно)</label><div class="settings-name"><input id="profile-name" type="text" class="search" autocomplete="off" maxlength="40" placeholder="Например, Алекс"><button class="primary" id="save-profile">Сохранить</button></div><label>Единицы измерения в рецепте</label><div class="switch" aria-label="Единицы измерения"><button data-unit="ml" aria-pressed="true" class="active">Мл</button><button data-unit="oz" aria-pressed="false">US fl oz</button></div><p class="hint">Список покупок и экспорт карточек остаются в исходных миллилитрах. Данные хранятся на устройстве; синхронизации с другими устройствами пока нет.</p></div><div class="settings-card backup-card"><h2>Резервная копия</h2><p class="hint">Сохрани избранное, бар, цены, уроки, заметки и авторские рецепты с фотографиями. Файл содержит личные данные — храни его приватно.</p><div class="backup-actions"><button class="primary" id="backup-export">Скачать копию</button><button class="secondary" id="backup-share">Поделиться копией</button><button class="secondary" id="backup-import">Восстановить из файла</button><input id="backup-file" type="file" accept=".json,application/json" hidden><p id="backup-status" role="status" class="hint"></p></div></div><p class="notice">Bar Lab 1.0 · 0.0% по умолчанию. Справочные классические версии — только для взрослых.</p>
+<div class="settings-card"><h2>Настройки</h2><label for="language-select">Язык</label><select class="pro-select" id="language-select"><option value="ru">Русский</option><option value="en">English</option><option value="uk">Українська</option><option value="es">Español</option><option value="pt">Português</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="it">Italiano</option><option value="tr">Türkçe</option><option value="pl">Polski</option><option value="be">Беларуская</option><option value="kk">Қазақша</option><option value="uz">Oʻzbekcha</option><option value="hy">Հայերեն</option><option value="az">Azərbaycanca</option><option value="ka">ქართული</option><option value="ky">Кыргызча</option><option value="ro">Română</option><option value="zh">简体中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="hi">हिन्दी</option><option value="id">Bahasa Indonesia</option><option value="vi">Tiếng Việt</option><option value="th">ไทย</option><option value="nl">Nederlands</option><option value="cs">Čeština</option><option value="el">Ελληνικά</option><option value="hu">Magyar</option><option value="sv">Svenska</option></select><label for="profile-name">Имя (необязательно)</label><div class="settings-name"><input id="profile-name" type="text" class="search" autocomplete="off" maxlength="40" placeholder="Например, Алекс"><button class="primary" id="save-profile">Сохранить</button></div><label>Единицы измерения в рецепте</label><div class="switch" aria-label="Единицы измерения"><button data-unit="ml" aria-pressed="true" class="active">Мл</button><button data-unit="oz" aria-pressed="false">US fl oz</button></div><p class="hint">Список покупок и экспорт карточек остаются в исходных миллилитрах. Данные хранятся на устройстве; синхронизации с другими устройствами пока нет.</p></div><button class="secondary hidden" id="adult-forget">Скрыть 18+ и снова спрашивать возраст</button><div class="settings-card backup-card"><h2>Резервная копия</h2><p class="hint">Сохрани избранное, бар, цены, уроки, заметки и авторские рецепты с фотографиями. Файл содержит личные данные — храни его приватно.</p><div class="backup-actions"><button class="primary" id="backup-export">Скачать копию</button><button class="secondary" id="backup-share">Поделиться копией</button><button class="secondary" id="backup-import">Восстановить из файла</button><input id="backup-file" type="file" accept=".json,application/json" hidden><p id="backup-status" role="status" class="hint"></p></div></div><p class="notice">Bar Lab 1.0 · 0.0% по умолчанию. Справочные классические версии — только для взрослых.</p>
 </section>
 <footer class="footer">Bar Lab · Учебные домашние рецептуры. Классические варианты — для взрослых 18+. Список профессиональной классики: <a href="https://iba-world.com/cocktails/" target="_blank" rel="noopener noreferrer">International Bartenders Association</a>. Пропорции домашних вариантов могут отличаться от стандартов IBA. Версии 0.0% — авторские адаптации, не официальные рецепты IBA. Изображения — созданные ИИ фотореалистичные иллюстрации типичной подачи; цвет учебных вариантов может отличаться. Для несовершеннолетних — только тренировка 0.0%; проверяй маркировку готовых напитков.</footer>
 </main>
@@ -592,7 +594,7 @@ img.drink-photo{object-fit:cover;display:block}
 <dialog id="detail" aria-labelledby="detail-title"><div class="detail-head"><span>Рецепт коктейля</span><button class="close" id="close" aria-label="Закрыть рецепт">×</button></div><div id="detail-content" class="detail-body"></div><div id="detail-start" class="action-foot"></div></dialog>
 <dialog id="cook-dialog" aria-labelledby="cook-title"><div class="detail-head"><strong id="cook-title">Режим приготовления</strong><button class="close" id="cook-close" aria-label="Закрыть приготовление">×</button></div><div id="cook-body" class="detail-body"></div><div id="cook-footer" class="action-foot cook-controls"></div></dialog>
 <dialog id="guide-dialog" aria-labelledby="guide-dialog-title"><div class="detail-head"><h2 id="guide-dialog-title">Фото</h2><button class="close" id="guide-close" aria-label="Закрыть фото">×</button></div><div id="guide-dialog-image"></div></dialog><div id="snackbar" class="snackbar hidden" role="status"></div>
-<dialog id="adult-dialog" aria-labelledby="adult-title"><div class="detail-body"><p class="eyebrow">РАЗДЕЛ 18+</p><h2 id="adult-title">Рецептуры для взрослых</h2><p class="page-desc">В этом разделе показаны алкогольные версии. Для несовершеннолетних доступна учебная версия 0.0%. Подтверди, что тебе уже исполнилось 18 лет.</p><div class="detail-actions"><button class="secondary" id="adult-cancel">Остаться в 0.0%</button><button class="primary" id="adult-confirm">Мне есть 18</button></div></div></dialog>
+<dialog id="adult-dialog" aria-labelledby="adult-title"><div class="detail-body"><p class="eyebrow">РАЗДЕЛ 18+</p><h2 id="adult-title">Рецептуры для взрослых</h2><p class="page-desc">В этом разделе показаны алкогольные версии. Для несовершеннолетних доступна учебная версия 0.0%. Подтверди, что тебе уже исполнилось 18 лет.</p><p class="hint">Выбор запомнится на этом устройстве. Сбросить его можно в профиле.</p><div class="detail-actions"><button class="secondary" id="adult-cancel">Остаться в 0.0%</button><button class="primary" id="adult-confirm">Мне есть 18</button></div></div></dialog>
 
 <dialog id="store-dialog" class="store-dialog" aria-labelledby="store-title">
   <div class="store-head"><span class="store-wordmark">BAR LAB / PRO</span><button type="button" id="store-close" class="close" aria-label="Закрыть">×</button></div>
@@ -1119,14 +1121,18 @@ const fav=new Set(read("barlab-favorites").filter(x=>Number.isInteger(x)));
 const pantry=new Set(read("barlab-pantry").filter(x=>typeof x==="string"));
 const learned=new Set(read("barlab-learned").filter(Number.isInteger));
 const done=new Set(read("barlab-completed").filter(Number.isInteger));
-let listLimit=30,listSignature="",adultAllowed=false,pendingAdult=null;
+let listLimit=30,listSignature="",pendingAdult=null;
+const ADULT_KEY="barlab-adult-v1",savedAdult=(()=>{try{return ADULTS.length?localStorage.getItem(ADULT_KEY):null}catch{return null}})();
+let adultAllowed=savedAdult!==null;
+function saveAdult(){if(adultAllowed)try{localStorage.setItem(ADULT_KEY,mode)}catch{}}
+function forgetAdult(){adultAllowed=false;try{localStorage.removeItem(ADULT_KEY)}catch{}recentIds=recentIds.filter(id=>!byId(id)?.classic);writeLocal("barlab-recent-v10",recentIds);setMode("zero");renderProfile()}
 let baseFilter="",glassFilter="",sortOrder="default",onlyFavorite=false,ingredientMatch="all",allIngredientOptions=false,sheetChanged=false;
 let selectedIngredients=new Set();
 const catalog=CatalogEngine.create([...RECIPES,...ADULTS]);
 let almostOnly=false,pantryLimit=24;
 let originFilter="",availableOnly=false,newOnly=false,pantryFilter="all",collection="saved",lastResults=[],cookStep=0,cookTimer=null,timerLeft=15,cooking=null;
 const persist=(key,value)=>{try{localStorage.setItem(key,JSON.stringify([...value]))}catch{}};
-let mode="zero", category="", page="home", selected=null, detailMode="zero", servings=1, checked=new Set(), quizIndex=0, quizAnswered=false, snackTimer;
+let mode=savedAdult==="classic"?"classic":"zero", category="", page="home", selected=null, detailMode="zero", servings=1, checked=new Set(), quizIndex=0, quizAnswered=false, snackTimer;
 const families=["Освежающие","Цитрусовые","Фруктовые","Тропические","Горько-сладкие","Пряные","Кофейные и десертные"];
 const bases=[...new Set(ADULTS.map(r=>r.base))];
 const glassType=g=>g==="Рокс"||g==="Медная кружка"?"rocks":g==="Купе"?"coupe":g==="Флюте"?"flute":g==="Винный бокал"?"wine":"";
@@ -1295,7 +1301,7 @@ function requireAdult(action){
  $("#adult-dialog").showModal();
 }
 $("#adult-confirm").addEventListener("click",()=>{
- adultAllowed=true;const action=pendingAdult;pendingAdult=null;$("#adult-dialog").close();if(action)action();
+ adultAllowed=true;saveAdult();const action=pendingAdult;pendingAdult=null;$("#adult-dialog").close();if(action)action();
 });
 $("#adult-cancel").addEventListener("click",()=>$("#adult-dialog").close());
 $("#adult-dialog").addEventListener("close",()=>{pendingAdult=null});
@@ -1309,7 +1315,7 @@ function setMode(m){if(false&&m==="classic")return;
   $("#ingredient-search").value="";allIngredientOptions=false;
  }
  $("#notice").innerHTML=m==="zero"?"Осваивай рецепты, лёд, баланс вкуса и подачу с безалкогольными ингредиентами. Варианты 0.0% — учебные адаптации.":"<b>Для взрослых 18+.</b> Классические составы для справки. Для тренировок несовершеннолетних используй режим 0.0%.";
- filterChanged();renderFavorites();
+ filterChanged();renderFavorites();saveAdult();
 }
 function renderFavorites(){
  const list=[...allRecipes(),...ADULTS].filter(r=>(collection==="done"?done:fav).has(r.id));
@@ -1338,9 +1344,6 @@ function setPage(p,{restore=true,historyMode="push"}={}){
  page=p;
  navPages.forEach(x=>$("#"+x).classList.toggle("hidden",x!==p));
  $$(".nav [data-page],.mobile-nav [data-page]").forEach(b=>{const active=b.dataset.page===p||((p==="tools"||p==="learn")&&b.dataset.page==="academy")||(p==="shopping"&&b.dataset.page==="pantry")||((p==="custom"||p==="favorites")&&b.dataset.page==="profile");b.classList.toggle("active",active);if(active)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
- if(p!=="catalog"){
-  adultAllowed=false;pantryScope="zero";if(mode==="classic"){setMode("zero");pageScroll.catalog=0}
- }
  if(p==="catalog")renderList();if(p==="favorites")renderFavorites();if(p==="home")renderHome();if(p==="pantry")renderPantry();if(p==="learn")renderProgress();if(p==="shopping")renderShopping();if(p==="academy")renderAcademy();if(p==="custom")renderCustom();if(p==="profile")renderProfile();
  if(!restore)pageScroll[p]=0;
  const target=changed&&restore?(pageScroll[p]||0):0;
@@ -1391,9 +1394,9 @@ function renderDetail(){
  <div class="detail-actions"><button class="secondary" id="detail-fav" data-fav="${r.id}" aria-pressed="${fav.has(r.id)}">${fav.has(r.id)?"♥ В избранном":"♡ В избранное"}</button>${zero?'<button class="primary" data-copy="true">Копировать список</button>':""}</div>
  <p class="hint">Пропорции рассчитаны на указанный объём порций. Рецепт 0.0% требует ингредиентов с маркировкой 0.0%.</p>`;
 }
-function openRecipe(id){const r=byId(id);if(!r)return;if(r.classic&&!adultAllowed){requireAdult(()=>openRecipe(id));return}if(!BarLabStore.require(r.id,!!r.custom,()=>openRecipe(id)))return;selected=r;if(r.zero){recentIds=[r.id,...recentIds.filter(x=>x!==r.id)].slice(0,12);writeLocal("barlab-recent-v10",recentIds)}detailMode=r.zero?"zero":"classic";servings=1;checked=new Set();renderDetail();$("#detail").showModal();$("#detail-content").scrollTop=0;document.body.style.overflow="hidden"}
+function openRecipe(id){const r=byId(id);if(!r)return;if(r.classic&&!adultAllowed){requireAdult(()=>openRecipe(id));return}if(!BarLabStore.require(r.id,!!r.custom,()=>openRecipe(id)))return;selected=r;recentIds=[r.id,...recentIds.filter(x=>x!==r.id)].slice(0,12);writeLocal("barlab-recent-v10",recentIds);detailMode=r.zero?"zero":"classic";servings=1;checked=new Set();renderDetail();$("#detail").showModal();$("#detail-content").scrollTop=0;document.body.style.overflow="hidden"}
 function closeRecipe(){if($("#detail").open)$("#detail").close()}
-$("#detail").addEventListener("close",()=>{document.body.style.overflow="";selected=null;if(mode==="zero"&&!(page==="pantry"&&pantryScope==="adult"))adultAllowed=false;if(page==="home")renderHome()});
+$("#detail").addEventListener("close",()=>{document.body.style.overflow="";selected=null;if(page==="home")renderHome()});
 function guidePhoto(sheet,index,columns,rows,cls,label,zoom=false){
  const x=(index%columns)*100/(columns-1),y=Math.floor(index/columns)*100/(rows-1),style=`--guide-sprite:var(--guide-${sheet});--guide-size:${columns*100}% ${rows*100}%;--guide-x:${x}%;--guide-y:${y}%`;
  if(zoom)return `<button type="button" class="guide-photo ${cls} zoom-photo" style="${style}" data-guide-sheet="${sheet}" data-guide-index="${index}" data-guide-columns="${columns}" data-guide-rows="${rows}" data-guide-label="${escapeHtml(label)}" aria-label="Увеличить фото: ${escapeHtml(label)}" title="Увеличить фото"></button>`;
@@ -1458,12 +1461,11 @@ const swapFor=(r,x)=>r.classic&&!pantry.has(x)?(swapsOf.get(x)||[]).find(y=>pant
 const missing=r=>barItems(r).filter(x=>!pantry.has(x)&&!swapFor(r,x));
 const nearly=r=>{if(!pantry.size)return false;const m=missing(r).length;return m>0&&m<=2&&barItems(r).length>m};
 const swapNotes=r=>r.classic?barItems(r).map(x=>[x,swapFor(r,x)]).filter(x=>x[1]).map(([x,y])=>"<small>"+escapeHtml("Замена: "+x+" → "+y)+"</small>").join(""):"";
-let pantryScope="zero";
 const adultFrequency=new Map();
 for(const r of ADULTS)for(const x of barItems(r))adultFrequency.set(x,(adultFrequency.get(x)||0)+1);
 const adultIngredients=[...adultFrequency.keys()].sort((a,b)=>adultFrequency.get(b)-adultFrequency.get(a)||a.localeCompare(b,"ru"));
-const barView=()=>pantryScope==="adult"?{recipes:ADULTS,items:adultIngredients,count:adultFrequency}:{recipes:RECIPES,items:pantryIngredients,count:frequency};
-function setPantryScope(s){pantryScope=s;pantryLimit=24;pantryFilter="all";$("#pantry-search").value="";renderPantry()}
+const barView=()=>mode==="classic"?{recipes:ADULTS,items:adultIngredients,count:adultFrequency}:{recipes:RECIPES,items:pantryIngredients,count:frequency};
+function setScope(m){setMode(m);pantryLimit=24;pantryFilter="all";$("#pantry-search").value="";renderPantry();if(page==="home")renderHome()}
 function renderProgress(){
  const n=learned.size,pct=Math.min(n,TECHNIQUES.length)/TECHNIQUES.length*100;
  $("#progress-value").textContent=n+"/"+TECHNIQUES.length;
@@ -1475,25 +1477,27 @@ function renderProgress(){
 }
 const categoryPhotos=[1,3,44,4,8,49,10];
 function renderHome(){
- const ready=pantry.size?RECIPES.filter(r=>!missing(r).length):[];
- const r=ready.find(r=>!done.has(r.id))||ready[0]||RECIPES.find(x=>x.id===59);
+ const A=mode==="classic",L=A?ADULTS:RECIPES,ready=pantry.size?L.filter(r=>!missing(r).length):[];
+ $$("[data-pantry-scope]").forEach(b=>syncPressed(b,b.dataset.pantryScope===(A?"adult":"zero")));
+ $(".home-sub").textContent=A?"Классика и авторские рецепты для взрослых.":RECIPES.length+" безалкогольных рецептов · твой личный бар";
+ const r=ready.find(r=>!done.has(r.id))||ready[0]||byId(A?215:59);
  $("#home-title").textContent=profileName?"Привет, "+profileName+"!":"Что приготовим сегодня?";
  $("#home-ready").textContent=pantry.size?recipeCount(ready.length)+" доступно":"Добавь продукты";
- const near=pantry.size?RECIPES.filter(r=>missing(r).length>0&&missing(r).length<=2&&r.zero.some(a=>pantry.has(canonical(a[0])))).length:0;$("#home-near-count").textContent=pantry.size?recipeCount(near)+" · 1–2 продукта":"Отметь продукты";
+ const near=L.filter(nearly).length;$("#home-near-count").textContent=pantry.size?recipeCount(near)+" · 1–2 продукта":"Отметь продукты";
  $("#home-ready-link").dataset.homeSmart=ready.length?"ready":"pantry";
- const recent=recentIds.map(byId).filter(Boolean).slice(0,6);
+ const recent=recentIds.map(byId).filter(r=>r&&!!r.classic===A).slice(0,6);
  $("#recent-section").classList.toggle("hidden",!recent.length);
  $("#recent-grid").innerHTML=recent.map(r=>`<button data-open="${r.id}" class="recent-card">${visual(r)}<strong>${escapeHtml(r.name)}</strong></button>`).join("");
 
- $("#home-feature").innerHTML=`<div class="feature-copy"><p class="eyebrow">${ready.length?"ИЗ ТВОЕГО БАРА":"РЕКОМЕНДАЦИЯ"}</p><h2>${escapeHtml(r.name)}</h2><p class="sub">${escapeHtml((r.custom||V11Locale.lang==="ru"?r.ru:r.family))}</p><div class="tags"><span class="tag special">0.0%</span><span class="tag">${escapeHtml(r.method)}</span><span class="tag">${r.zero.length} инг.</span></div><button class="primary" data-open="${r.id}">Приготовить</button></div><div class="feature-photo">${visual(r)}</div>`;
+ $("#home-feature").innerHTML=`<div class="feature-copy"><p class="eyebrow">${ready.length?"ИЗ ТВОЕГО БАРА":"РЕКОМЕНДАЦИЯ"}</p><h2>${escapeHtml(r.name)}</h2><p class="sub">${escapeHtml((r.custom||V11Locale.lang==="ru"?r.ru:r.family))}</p><div class="tags"><span class="tag ${A?"adult":"special"}">${A?"18+":"0.0%"}</span><span class="tag">${escapeHtml(r.method)}</span><span class="tag">${partsOf(r).length} инг.</span></div><button class="primary" data-open="${r.id}">Приготовить</button></div><div class="feature-photo">${visual(r)}</div>`;
  $("#home-categories").innerHTML=families.map((f,i)=>`<button class="taste-card" data-home-category="${escapeHtml(f)}">${visual(RECIPES.find(r=>r.id===categoryPhotos[i]))}<span>${escapeHtml(f)}</span></button>`).join("");
- $("#home-hits").innerHTML=[1,4,15,13].map(id=>card(RECIPES.find(r=>r.id===id),"zero")).join("");
- $("#home-new").innerHTML=[901,912,933,965].map(id=>card(RECIPES.find(r=>r.id===id),"zero")).join("");
+ $("#home-hits").innerHTML=(A?[201,204,215,213]:[1,4,15,13]).map(id=>card(byId(id),mode)).join("");
+ $("#home-new").innerHTML=(A?[1001,326,331,345]:[901,912,933,965]).map(id=>card(byId(id),mode)).join("");
  renderProgress();
 }
 function renderPantry(){
- const q=normalize($("#pantry-search").value.trim()),V=barView(),items=V.items.filter(x=>(!q||MobileEngine.matches(x,q))&&(pantryFilter!=="selected"||pantry.has(x))&&(pantryFilter!=="popular"||V.count.get(x)>=(pantryScope==="adult"?20:4)));
- $$("[data-pantry-scope]").forEach(b=>syncPressed(b,b.dataset.pantryScope===pantryScope));$("#pantry-desc").textContent=pantryScope==="adult"?"Отмечай, что есть дома, и увидишь, какие коктейли 18+ из этого получатся.":"Отмечай то, что есть дома — найдём подходящие рецепты 0.0%.";$("#pantry-swap").classList.toggle("hidden",pantryScope!=="adult");
+ const q=normalize($("#pantry-search").value.trim()),V=barView(),items=V.items.filter(x=>(!q||MobileEngine.matches(x,q))&&(pantryFilter!=="selected"||pantry.has(x))&&(pantryFilter!=="popular"||V.count.get(x)>=(mode==="classic"?20:4)));
+ $$("[data-pantry-scope]").forEach(b=>syncPressed(b,b.dataset.pantryScope===(mode==="classic"?"adult":"zero")));$("#pantry-desc").textContent=mode==="classic"?"Отмечай, что есть дома, и увидишь, какие коктейли 18+ из этого получатся.":"Отмечай то, что есть дома — найдём подходящие рецепты 0.0%.";$("#pantry-swap").classList.toggle("hidden",mode!=="classic");
  $("#pantry-selected-count").textContent=V.items.filter(x=>pantry.has(x)).length;$("#pantry-match-count").textContent=V.recipes.filter(r=>!missing(r).length).length;
  const shown=q||pantryFilter==="selected"?items:items.slice(0,pantryLimit);$("#pantry-more").classList.toggle("hidden",shown.length>=items.length);$("#pantry-more").textContent="Показать ещё "+Math.min(24,items.length-shown.length)+" · "+shown.length+" из "+items.length;
  $("#pantry-grid").innerHTML=shown.map(x=>`<button class="pantry-item ${pantry.has(x)?"selected":""}" data-pantry-item="${escapeHtml(x)}" aria-pressed="${pantry.has(x)}"><span>✓</span><b>${escapeHtml(x)}</b><small title="Используется в ${V.count.get(x)} рецептах">${V.count.get(x)}</small></button>`).join("")||'<div class="empty"><strong>Нет ингредиентов</strong>Измени поиск или фильтр.</div>';
@@ -1512,8 +1516,8 @@ function resetFilters(){
  $("#search").value="";$("#ingredient-search").value="";$("#method").value="";
  filterChanged();
 }
-function openCatalog({categoryName="",available=false,newItems=false,search="",sort="default",almost=false,adult=false}={}){
- if(adult&&adultAllowed)setMode("classic");else{adultAllowed=false;setMode("zero")}resetFilters();category=categoryName;availableOnly=available;almostOnly=almost;newOnly=newItems;sortOrder=sort;$("#search").value=search;renderFilters();renderList();setPage("catalog",{restore:false});
+function openCatalog({categoryName="",available=false,newItems=false,search="",sort="default",almost=false}={}){
+ resetFilters();category=categoryName;availableOnly=available;almostOnly=almost;newOnly=newItems;sortOrder=sort;$("#search").value=search;renderFilters();renderList();setPage("catalog",{restore:false});
 }
 let timerDuration=0,timerDeadline=0,timerReason="";
 function stopTimer(){if(cookTimer!==null){clearInterval(cookTimer);cookTimer=null}timerDeadline=0}
@@ -1591,8 +1595,9 @@ document.addEventListener("click",e=>{
   return
  }
  if(b.id==="almost-link"){$("#almost-heading").scrollIntoView({behavior:"smooth",block:"start"});return}
- if(b.id==="show-matches"){openCatalog({available:true,adult:pantryScope==="adult"});return}
- if(b.dataset.pantryScope){b.dataset.pantryScope==="adult"?requireAdult(()=>setPantryScope("adult")):(adultAllowed=false,setPantryScope("zero"));return}
+ if(b.id==="show-matches"){openCatalog({available:true});return}
+ if(b.dataset.pantryScope){b.dataset.pantryScope==="adult"?requireAdult(()=>setScope("classic")):setScope("zero");return}
+ if(b.id==="adult-forget"){forgetAdult();return}
  if(b.id==="clear-pantry"){if(!pantry.size||!BarLabConfirm("Очистить все отмеченные ингредиенты?"))return;pantry.clear();persist("barlab-pantry",pantry);renderPantry();return}
  if(b.dataset.pantryFilter){pantryFilter=b.dataset.pantryFilter;pantryLimit=24;renderPantry();return}
  if(b.dataset.pantryItem){const x=b.dataset.pantryItem;pantry.has(x)?pantry.delete(x):pantry.add(x);persist("barlab-pantry",pantry);renderPantry();return}
@@ -1617,7 +1622,7 @@ document.addEventListener("click",e=>{
  if(b.dataset.fav){saveFav(+b.dataset.fav);return}
  if(b.dataset.detailMode){
   const next=b.dataset.detailMode;if(next===detailMode||!selected?.pair)return;const apply=()=>{selected=byId(selected.pair);detailMode=next;$("#detail-content").scrollTop=0;servings=1;checked.clear();renderDetail()};
-  if(next==="classic")requireAdult(apply);else {adultAllowed=false;apply();if(mode==="classic")setMode("zero")}return
+  if(next==="classic")requireAdult(apply);else apply();return
  }
  if(b.dataset.qty){servings=Math.max(1,Math.min(12,servings+(+b.dataset.qty)));renderDetail();return}
  if(b.dataset.copy&&selected){const txt=selected.name+" 0.0% · "+V11Locale.tr(servings+" порц.")+"\n"+selected.zero.map(a=>V11Locale.tr(a[0])+": "+V11Locale.tr(amount(a))).join("\n");if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(()=>notify("Список скопирован"),()=>notify("Не удалось скопировать"));}else{const ta=document.createElement("textarea");ta.value=txt;$("#detail").append(ta);ta.select();const ok=document.execCommand("copy");ta.remove();notify(ok?"Список скопирован":"Не удалось скопировать")}return}
@@ -1788,6 +1793,7 @@ async function openShare(r,n){
 $("#share-dialog").addEventListener("close",()=>{shareGeneration++;if(shareURL)URL.revokeObjectURL(shareURL);shareURL=null;shareData=null});
 function nativeRecipeShare(){if(!shareData)return;const {file,text}=shareData;if(window.BarLabNative){(file?window.BarLabNative.shareFile(file,text,"Bar Lab"):window.BarLabNative.shareText(text)).catch(()=>copyText(text,$("#share-status")));return;}if(navigator.share){const data=file&&navigator.canShare?.({files:[file]})?{files:[file],text}:{text};navigator.share(data).catch(e=>{if(e.name!=="AbortError")copyText(text,$("#share-status"))})}else copyText(text,$("#share-status"))}
 function renderProfile(){
+ $("#adult-forget")?.classList.toggle("hidden",!adultAllowed);
  $("#profile-name").value=profileName;
  $("#profile-stats").innerHTML=`<div><strong>${fav.size}</strong><span>Избранное</span></div><div><strong>${done.size}</strong><span>Готовил</span></div><div><strong>${learned.size}/9</strong><span>Техники</span></div>`;
  $$("#profile [data-unit]").forEach(b=>syncPressed(b,b.dataset.unit===unit));
@@ -1830,7 +1836,7 @@ function studioClick(b){
 selectOptions($("#taste-select"),"Любой вкус",families);
 selectOptions($("#base-select"),"Любая основа",bases);
 $("#total").textContent=RECIPES.length;
-renderFilters();renderList();renderFavorites();renderLearn();renderQuiz();renderHome();renderPantry();renderProgress();
+renderFilters();renderList();renderFavorites();renderLearn();renderQuiz();renderHome();renderPantry();renderProgress();setMode(mode);
  setLayout(layout,{remember:false});
  try{history.scrollRestoration="manual"}catch{}
  const sharedRoute=location.hash.match(/^#recipe-(\d{1,4})$/);
