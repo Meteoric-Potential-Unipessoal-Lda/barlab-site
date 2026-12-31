@@ -1,5 +1,5 @@
 // Page: network first, so updates arrive. Photos and icons: cache first, so the app works offline.
-const C="barlab-web-1";
+const C="barlab-web-2";
 self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(["./","native-runtime.js"])))});
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith("barlab-web-")&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",e=>{
