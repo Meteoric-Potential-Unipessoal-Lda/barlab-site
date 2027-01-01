@@ -489,6 +489,11 @@ img.drink-photo{object-fit:cover;display:block}
 #adult-forget{width:100%;min-height:48px;margin:0 0 14px}
 .home-greeting+.pantry-scope{margin-top:-4px}
 
+/* Step timer */
+.timer-box button:disabled{opacity:.42;cursor:default}
+.timer-extra .timer-box .sub{display:none}
+#cook-body .timer-extra .timer-box{margin:10px 0 0;padding:0;border:0;background:none}
+
 </style>
 </head>
 <body data-release="13.0" class="store-native">
@@ -1519,9 +1524,9 @@ function resetFilters(){
 function openCatalog({categoryName="",available=false,newItems=false,search="",sort="default",almost=false}={}){
  resetFilters();category=categoryName;availableOnly=available;almostOnly=almost;newOnly=newItems;sortOrder=sort;$("#search").value=search;renderFilters();renderList();setPage("catalog",{restore:false});
 }
-let timerDuration=0,timerDeadline=0,timerReason="";
+let timerExtra=false,timerDuration=0,timerDeadline=0,timerReason="";
 function stopTimer(){if(cookTimer!==null){clearInterval(cookTimer);cookTimer=null}timerDeadline=0}
-function setupStepTimer(){stopTimer();const t=StudioEngine.timerFor(cooking?.zeroSteps[cookStep],cooking?.method);timerDuration=t.seconds;timerLeft=t.seconds;timerReason=t.label}
+function setupStepTimer(){stopTimer();const t=StudioEngine.timerFor(cooking?.zeroSteps[cookStep],cooking?.method);timerExtra=!t.seconds;timerDuration=timerLeft=t.seconds||15;timerReason=t.label}
 let cookServings=1,cookPrepared=new Set(),wakeLock=null,wakeRequest=0;
 async function keepAwake(){
  if(!navigator.wakeLock||!$("#cook-dialog").open||document.visibilityState!=="visible"||wakeLock)return;
@@ -1538,7 +1543,7 @@ function renderCook(){
  $("#cook-body").innerHTML=`<div class="cook-progress"><span>${title}</span><b>${cookServings} порц. · 0.0%</b></div><div class="progress-track"><div style="width:${final?100:Math.max(0,cookStep+1)/steps.length*100}%"></div></div>`+
  (final?`<div class="cook-complete"><div class="cook-image">${visual(r)}</div><strong>Готово!</strong><p>Подача: ${escapeHtml(r.garnish)} · ${escapeHtml(r.glass)}</p></div>`:
  prep?`<div class="cook-prep-heading"><div class="cook-image">${visual(r)}</div><div><h2>Подготовка</h2><p>${escapeHtml(r.method)} · ${escapeHtml(r.glass)}</p><span id="prep-count">${cookPrepared.size} из ${r.zero.length} отмечено</span></div></div><div class="ingredients">${cookIngredients(r)}</div><p class="ice">Приготовь лёд, бокал и инструменты. ${cookServings>1?"Количество пересчитано, цифры в шагах указаны на одну порцию.":""}</p>`:
- `<div class="cook-step">${escapeHtml(steps[cookStep])}</div><details class="cook-ingredients"><summary>Ингредиенты · ${cookServings} порц.</summary><div class="ingredients">${cookIngredients(r)}</div></details><div class="timer-box timer-v9"><div><div class="sub">Таймер этапа</div><div class="timer-display" id="timer-display" role="timer">00:00</div><div id="timer-note" class="timer-note">${escapeHtml(timerReason)}</div></div><div class="timer-adjust"><button class="secondary" data-timer-adjust="-5" aria-label="Уменьшить время на 5 секунд">−5 с</button><button class="secondary" data-timer-adjust="5" aria-label="Добавить 5 секунд">+5 с</button></div><div class="timer-buttons"><button class="primary" id="timer-toggle">Старт</button><button class="secondary" id="timer-reset">Сброс</button></div></div><div class="cook-reference">${visual(r)}<span>Пример подачи</span></div>`);
+ `<div class="cook-step">${escapeHtml(steps[cookStep])}</div><details class="cook-ingredients"><summary>Ингредиенты · ${cookServings} порц.</summary><div class="ingredients">${cookIngredients(r)}</div></details>${timerExtra?`<details class="cook-ingredients timer-extra"><summary>Таймер этапа</summary>`:""}<div class="timer-box timer-v9"><div><div class="sub">Таймер этапа</div><div class="timer-display" id="timer-display" role="timer">00:00</div><div id="timer-note" class="timer-note">${escapeHtml(timerReason)}</div></div><div class="timer-adjust"><button class="secondary" data-timer-adjust="-5" aria-label="Уменьшить время на 5 секунд">−5 с</button><button class="secondary" data-timer-adjust="5" aria-label="Добавить 5 секунд">+5 с</button></div><div class="timer-buttons"><button class="primary" id="timer-toggle">Старт</button><button class="secondary" id="timer-reset">Сброс</button></div></div>${timerExtra?"</details>":""}<div class="cook-reference">${visual(r)}<span>Пример подачи</span></div>`);
  $("#cook-footer").innerHTML=final?`<button class="secondary" data-cook-prev>Назад</button><button class="primary" data-cook-done>Сохранить готовый ✓</button>`:`<button class="secondary" data-cook-prev ${prep?"disabled":""}>Назад</button><button class="primary" data-cook-next>${prep?"Начать":cookStep===steps.length-1?"Готово":"Следующий шаг"}</button>`;
  if(!final&&!prep)timerUpdate();
 }
